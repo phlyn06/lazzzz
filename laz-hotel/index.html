@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LAZ Hotel — The First Boutique Hotel in Ubay, Bohol</title>
+<meta name="description" content="LAZ Hotel is the first boutique hotel in Ubay, Bohol. DOT-accredited Mabuhay Accommodation with an outdoor pool, pool bar, all-day dining and free parking on the Bypass Road.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1c1a17;
+    --ink-soft:#4a453e;
+    --paper:#faf8f5;
+    --paper-2:#f2ede6;
+    --line:#e0d8cd;
+    --rust:#c0562a;
+    --rust-dark:#9c4420;
+    --espresso:#2b211b;
+    --white:#fff;
+    --serif:'Fraunces',Georgia,serif;
+    --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--sans);
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1180px,calc(100% - 3rem));margin-inline:auto}
+  .eyebrow{
+    font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;
+    font-weight:600;color:var(--rust);margin-bottom:1rem;
+  }
+  h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.12;letter-spacing:-.015em}
+  h2{font-size:clamp(2rem,4vw,3.1rem)}
+  .lede{font-size:1.06rem;color:var(--ink-soft);max-width:60ch}
+
+  /* ---------- header ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    padding:1.15rem 0;transition:background .35s ease,box-shadow .35s ease,padding .35s ease;
+  }
+  header.solid{background:rgba(250,248,245,.96);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line);padding:.7rem 0}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:2rem}
+  .brand{display:flex;align-items:baseline;gap:.55rem;font-family:var(--serif);font-size:1.4rem;letter-spacing:-.02em;color:var(--white);transition:color .35s}
+  header.solid .brand{color:var(--ink)}
+  .brand b{font-weight:600}
+  .brand span{font-family:var(--sans);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500;opacity:.75}
+  .nav-links{display:flex;align-items:center;gap:2rem}
+  .nav-links a{
+    font-size:.82rem;font-weight:500;letter-spacing:.03em;color:rgba(255,255,255,.9);
+    transition:color .25s;position:relative;
+  }
+  header.solid .nav-links a{color:var(--ink-soft)}
+  .nav-links a::after{
+    content:'';position:absolute;left:0;bottom:-5px;height:1px;width:0;background:var(--rust);transition:width .3s;
+  }
+  .nav-links a:hover::after{width:100%}
+  .nav-links a:hover{color:var(--rust)}
+  .btn{
+    display:inline-flex;align-items:center;gap:.55rem;
+    padding:.85rem 1.6rem;border-radius:2px;font-size:.8rem;font-weight:600;
+    letter-spacing:.06em;text-transform:uppercase;transition:all .25s ease;border:1px solid transparent;
+  }
+  .btn-rust{background:var(--rust);color:var(--white)}
+  .btn-rust:hover{background:var(--rust-dark);transform:translateY(-1px)}
+  .btn-ghost{border-color:rgba(255,255,255,.5);color:var(--white)}
+  .btn-ghost:hover{background:var(--white);color:var(--ink);border-color:var(--white)}
+  .btn-dark{background:var(--espresso);color:var(--white)}
+  .btn-dark:hover{background:#3d2f26;transform:translateY(-1px)}
+  .btn-outline{border-color:var(--ink);color:var(--ink)}
+  .btn-outline:hover{background:var(--ink);color:var(--white)}
+  .nav-cta{display:inline-flex}
+  .burger{display:none;background:none;border:0;cursor:pointer;padding:.4rem;color:var(--white)}
+  header.solid .burger{color:var(--ink)}
+  .burger span{display:block;width:24px;height:1.5px;background:currentColor;margin:5px 0;transition:.3s}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;min-height:100svh;display:flex;align-items:flex-end;
+    background:var(--espresso);overflow:hidden;
+  }
+  .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%}
+  .hero::after{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(to top,rgba(20,16,13,.92) 0%,rgba(20,16,13,.55) 45%,rgba(20,16,13,.35) 100%);
+  }
+  .hero-inner{position:relative;z-index:2;padding:9rem 0 5rem;width:100%}
+  .hero-badge{
+    display:inline-flex;align-items:center;gap:.6rem;padding:.45rem 1rem;
+    border:1px solid rgba(255,255,255,.3);border-radius:100px;
+    font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.92);
+    margin-bottom:1.8rem;backdrop-filter:blur(6px);
+  }
+  .dot{width:6px;height:6px;border-radius:50%;background:#7ec98a;box-shadow:0 0 0 3px rgba(126,201,138,.25)}
+  .hero h1{
+    font-size:clamp(2.6rem,6.4vw,5.2rem);color:var(--white);max-width:16ch;
+    margin-bottom:1.4rem;font-weight:300;
+  }
+  .hero h1 em{font-style:italic;color:#e8b48f}
+  .hero p{color:rgba(255,255,255,.82);font-size:1.08rem;max-width:52ch;margin-bottom:2.4rem}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:.9rem;margin-bottom:3.5rem}
+  .hero-facts{
+    display:flex;flex-wrap:wrap;gap:2.5rem;padding-top:2rem;
+    border-top:1px solid rgba(255,255,255,.18);
+  }
+  .fact strong{display:block;font-family:var(--serif);font-size:1.5rem;color:var(--white);font-weight:400}
+  .fact span{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+
+  /* ---------- marquee ---------- */
+  .marquee{background:var(--espresso);color:rgba(255,255,255,.55);padding:.9rem 0;overflow:hidden;white-space:nowrap;border-top:1px solid rgba(255,255,255,.08)}
+  .marquee-track{display:inline-flex;gap:3rem;animation:slide 38s linear infinite;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase}
+  .marquee-track span{display:inline-flex;align-items:center;gap:3rem}
+  .marquee-track span::after{content:'◆';color:var(--rust);font-size:.5rem}
+  @keyframes slide{to{transform:translateX(-50%)}}
+
+  /* ---------- sections ---------- */
+  section{padding:6.5rem 0}
+  .sec-head{max-width:64ch;margin-bottom:3.5rem}
+  .sec-head h2{margin-bottom:1.2rem}
+
+  /* about */
+  .about{background:var(--paper)}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+  .about-copy p{color:var(--ink-soft);margin-bottom:1.2rem}
+  .about-copy p:last-of-type{margin-bottom:2rem}
+  .about-imgs{position:relative}
+  .about-imgs img:first-child{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px}
+  .about-imgs img:last-child{
+    position:absolute;right:-2rem;bottom:-2.5rem;width:58%;aspect-ratio:1;
+    object-fit:cover;border:8px solid var(--paper);border-radius:2px;
+  }
+  .proof{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:4rem;padding-top:3rem;border-top:1px solid var(--line)}
+  .proof-item h3{font-size:1.15rem;margin-bottom:.5rem}
+  .proof-item p{font-size:.9rem;color:var(--ink-soft)}
+  .proof-num{font-family:var(--serif);font-size:.85rem;color:var(--rust);margin-bottom:.7rem;display:block}
+
+  /* rooms */
+  .rooms{background:var(--paper-2)}
+  .room-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+  .room-card{background:var(--white);border-radius:2px;overflow:hidden;transition:transform .35s ease,box-shadow .35s ease}
+  .room-card:hover{transform:translateY(-6px);box-shadow:0 18px 40px -18px rgba(28,26,23,.28)}
+  .room-card img{width:100%;aspect-ratio:4/3;object-fit:cover}
+  .room-body{padding:1.8rem}
+  .room-body h3{font-size:1.35rem;margin-bottom:.4rem}
+  .room-price{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--rust);font-weight:600;margin-bottom:1rem}
+  .room-body p{font-size:.9rem;color:var(--ink-soft);margin-bottom:1.2rem}
+  .room-feats{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem}
+  .room-feats li{font-size:.7rem;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);background:var(--paper-2);padding:.3rem .65rem;border-radius:2px}
+  .rate-note{margin-top:2.5rem;font-size:.82rem;color:var(--ink-soft);font-style:italic}
+
+  /* amenities */
+  .amenities{background:var(--espresso);color:var(--white)}
+  .amenities .eyebrow{color:#e8b48f}
+  .amenities h2{color:var(--white)}
+  .amenities .lede{color:rgba(255,255,255,.7)}
+  .amen-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.12);margin-top:3.5rem;border:1px solid rgba(255,255,255,.12)}
+  .amen{padding:2.2rem 1.8rem;background:var(--espresso);transition:background .3s}
+  .amen:hover{background:#352a22}
+  .amen svg{width:26px;height:26px;stroke:#e8b48f;fill:none;stroke-width:1.4;margin-bottom:1.1rem}
+  .amen h3{font-size:1.05rem;color:var(--white);margin-bottom:.4rem}
+  .amen p{font-size:.82rem;color:rgba(255,255,255,.6);line-height:1.55}
+
+  /* gallery */
+  .gallery{background:var(--paper)}
+  .gal-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;gap:1rem}
+  .gal-item{position:relative;overflow:hidden;border-radius:2px;cursor:pointer;background:var(--paper-2)}
+  .gal-item img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+  .gal-item:hover img{transform:scale(1.06)}
+  .gal-item::after{
+    content:attr(data-cap);position:absolute;left:0;right:0;bottom:0;
+    padding:2.5rem 1rem .9rem;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--white);background:linear-gradient(to top,rgba(20,16,13,.85),transparent);
+    opacity:0;transition:opacity .35s;
+  }
+  .gal-item:hover::after{opacity:1}
+  .gal-item.tall{grid-row:span 2}
+  .gal-item.wide{grid-column:span 2}
+
+  /* location */
+  .location{background:var(--paper-2)}
+  .loc-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:4rem;align-items:start}
+  .loc-list{list-style:none;margin:2rem 0}
+  .loc-list li{display:flex;gap:1rem;padding:1.1rem 0;border-bottom:1px solid var(--line)}
+  .loc-list li:first-child{border-top:1px solid var(--line)}
+  .loc-list svg{width:18px;height:18px;stroke:var(--rust);fill:none;stroke-width:1.6;flex-shrink:0;margin-top:.25rem}
+  .loc-list strong{display:block;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:.2rem;font-weight:600}
+  .loc-list a,.loc-list span{font-size:.95rem}
+  .loc-list a:hover{color:var(--rust)}
+  .map-frame{border-radius:2px;overflow:hidden;box-shadow:0 20px 50px -25px rgba(28,26,23,.35);background:var(--paper)}
+  .map-frame iframe{width:100%;height:440px;border:0;display:block}
+  .hours{margin-top:1.5rem;background:var(--white);padding:1.4rem 1.6rem;border-radius:2px}
+  .hours h3{font-size:.95rem;margin-bottom:.8rem}
+  .hours-row{display:flex;justify-content:space-between;font-size:.85rem;padding:.35rem 0;color:var(--ink-soft)}
+  .hours-row.today{color:var(--rust);font-weight:600}
+
+  /* cta */
+  .cta{background:var(--rust);color:var(--white);text-align:center;padding:5.5rem 0}
+  .cta h2{color:var(--white);margin-bottom:1rem;max-width:22ch;margin-inline:auto}
+  .cta p{color:rgba(255,255,255,.85);max-width:50ch;margin:0 auto 2.2rem}
+  .cta-actions{display:flex;flex-wrap:wrap;gap:.9rem;justify-content:center}
+  .cta .btn-ghost{border-color:rgba(255,255,255,.6)}
+  .cta .btn-ghost:hover{background:var(--white);color:var(--rust);border-color:var(--white)}
+
+  /* footer */
+  footer{background:var(--espresso);color:rgba(255,255,255,.65);padding:4rem 0 2rem}
+  .foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:3rem;padding-bottom:3rem;border-bottom:1px solid rgba(255,255,255,.12)}
+  .foot-brand{font-family:var(--serif);font-size:1.5rem;color:var(--white);margin-bottom:.8rem}
+  .foot-brand span{font-family:var(--sans);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;display:block;margin-top:.3rem;opacity:.6}
+  footer p{font-size:.88rem;line-height:1.7}
+  footer h4{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--white);margin-bottom:1.1rem;font-weight:600}
+  footer ul{list-style:none}
+  footer li{margin-bottom:.6rem;font-size:.88rem}
+  footer a:hover{color:#e8b48f}
+  .foot-bottom{padding-top:2rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.75rem;color:rgba(255,255,255,.4)}
+
+  /* lightbox */
+  .lb{position:fixed;inset:0;z-index:200;background:rgba(15,12,10,.95);display:none;align-items:center;justify-content:center;padding:2rem;cursor:zoom-out}
+  .lb.on{display:flex}
+  .lb img{max-width:92vw;max-height:88vh;object-fit:contain;border-radius:2px}
+
+  /* mobile menu */
+  .mob{position:fixed;inset:0;z-index:99;background:var(--espresso);display:flex;flex-direction:column;justify-content:center;padding:2rem;transform:translateX(100%);transition:transform .4s cubic-bezier(.4,0,.2,1)}
+  .mob.on{transform:translateX(0)}
+  .mob a{font-family:var(--serif);font-size:1.9rem;color:var(--white);padding:.7rem 0;border-bottom:1px solid rgba(255,255,255,.1)}
+  .mob a:hover{color:#e8b48f}
+  .mob .btn{margin-top:2rem;justify-content:center}
+
+  /* reveal */
+  .rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+  .rv.in{opacity:1;transform:none}
+
+  @media(max-width:960px){
+    .nav-links,.nav-cta{display:none}
+    .burger{display:block}
+    .about-grid,.loc-grid{grid-template-columns:1fr;gap:3rem}
+    .about-imgs img:last-child{right:0;bottom:-1.5rem;width:50%}
+    .room-grid{grid-template-columns:1fr}
+    .amen-grid{grid-template-columns:repeat(2,1fr)}
+    .gal-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:170px}
+    .gal-item.wide{grid-column:span 2}
+    .proof{grid-template-columns:1fr;gap:1.5rem}
+    .foot-grid{grid-template-columns:1fr;gap:2rem}
+    section{padding:4.5rem 0}
+    .hero-inner{padding:7rem 0 3.5rem}
+    .hero-facts{gap:1.6rem}
+  }
+  @media(max-width:560px){
+    .wrap{width:calc(100% - 2rem)}
+    .gal-grid{grid-template-columns:1fr;grid-auto-rows:220px}
+    .gal-item.wide,.gal-item.tall{grid-column:span 1;grid-row:span 1}
+    .amen-grid{grid-template-columns:1fr}
+    .hero-actions .btn{width:100%;justify-content:center}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .rv{opacity:1;transform:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#top" class="brand"><b>LAZ</b> Hotel <span>Ubay · Bohol</span></a>
+    <nav class="nav-links">
+      <a href="#about">The Hotel</a>
+      <a href="#rooms">Rooms</a>
+      <a href="#amenities">Amenities</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <a href="https://www.facebook.com/lazhotel" target="_blank" rel="noopener" class="btn btn-rust nav-cta">Book on Facebook</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="mob" id="mob">
+  <a href="#about">The Hotel</a>
+  <a href="#rooms">Rooms</a>
+  <a href="#amenities">Amenities</a>
+  <a href="#gallery">Gallery</a>
+  <a href="#visit">Visit</a>
+  <a href="https://www.facebook.com/lazhotel" target="_blank" rel="noopener" class="btn btn-rust">Book on Facebook</a>
+</div>
+
+<!-- HERO -->
+<div class="hero" id="top">
+  <img class="hero-img" src="images/ta1.jpg" alt="LAZ Hotel illuminated entrance sign at dusk, Ubay, Bohol">
+  <div class="hero-inner">
+    <div class="wrap">
+      <div class="hero-badge"><span class="dot"></span> DOT-Accredited Mabuhay Accommodation</div>
+      <h1>The first boutique hotel in <em>Ubay</em>.</h1>
+      <p>Designed for both business and leisure on Bohol's northeastern coast — an outdoor pool, a pool bar, all-day dining, and rooms that open onto the sky.</p>
+      <div class="hero-actions">
+        <a href="https://www.facebook.com/lazhotel" target="_blank" rel="noopener" class="btn btn-rust">Book on Facebook</a>
+        <a href="#rooms" class="btn btn-ghost">View Rooms</a>
+      </div>
+      <div class="hero-facts">
+        <div class="fact"><strong>4.0</strong><span>Google rating · 72 reviews</span></div>
+        <div class="fact"><strong>#1</strong><span>Hotel in Ubay</span></div>
+        <div class="fact"><strong>3</strong><span>Room types</span></div>
+        <div class="fact"><strong>2 PM</strong><span>Check-in</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Outdoor Pool</span><span>Pool Bar</span><span>All-Day Dining</span><span>Free Parking</span><span>Free Wi-Fi</span><span>Air-Conditioned Rooms</span><span>Family Friendly</span>
+    <span>Outdoor Pool</span><span>Pool Bar</span><span>All-Day Dining</span><span>Free Parking</span><span>Free Wi-Fi</span><span>Air-Conditioned Rooms</span><span>Family Friendly</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-copy rv">
+        <div class="eyebrow">The Hotel</div>
+        <h2>A quiet corner of Bohol, built for the way you actually travel.</h2>
+        <p>LAZ Hotel sits on the Bypass Road in Purok 1B, on the northeastern edge of Bohol — minutes from Ubay Port, where the province's new passenger terminal is taking shape. It was the first boutique hotel to open in Ubay, and it still sets the standard for the town.</p>
+        <p>Three storeys of white stucco and dark timber wrap around an open courtyard, where a small teal bridge crosses an ornamental pond and palms shade the walkways. Every room opens onto a balcony with glass railings, so the sea air and the evening light come to you.</p>
+        <p>Downstairs, the pool deck is the heart of the property: loungers under cantilever umbrellas, a tiered pool with a rock water feature, and a pool bar for the long, slow hours between check-in and dinner.</p>
+        <a href="https://www.facebook.com/lazhotel" target="_blank" rel="noopener" class="btn btn-dark">Message Us on Facebook</a>
+      </div>
+      <div class="about-imgs rv">
+        <img src="images/m1.jpg" alt="LAZ Hotel courtyard with balconies and tropical planting">
+        <img src="images/r6.jpg" alt="The teal bridge over the ornamental pond in the hotel courtyard">
+      </div>
+    </div>
+    <div class="proof rv">
+      <div class="proof-item">
+        <span class="proof-num">01</span>
+        <h3>DOT-Accredited</h3>
+        <p>Officially recognised by the Department of Tourism as a Mabuhay Accommodation — inspected, not just listed.</p>
+      </div>
+      <div class="proof-item">
+        <span class="proof-num">02</span>
+        <h3>Business &amp; Leisure</h3>
+        <p>Built for both: reliable Wi-Fi and free parking for work, a pool and pool bar for everything after.</p>
+      </div>
+      <div class="proof-item">
+        <span class="proof-num">03</span>
+        <h3>Genuinely Local</h3>
+        <p>Family-run and rooted in Ubay — the staff know which boats leave when, and where to eat.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROOMS -->
+<section class="rooms" id="rooms">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">Rooms &amp; Rates</div>
+      <h2>Three ways to stay.</h2>
+      <p class="lede">Every room is air-conditioned, opens onto a private balcony, and comes with free Wi-Fi. Rates below are the hotel's published range — confirm your dates on Facebook for the exact price.</p>
+    </div>
+    <div class="room-grid">
+      <article class="room-card rv">
+        <img src="images/room-standard.png" alt="Standard double room with queen bed at LAZ Hotel">
+        <div class="room-body">
+          <h3>Standard Room</h3>
+          <div class="room-price">₱1,300 – ₱1,500 / night</div>
+          <p>One queen bed, a writing desk and a balcony — the straightforward choice for a solo traveller or a couple passing through.</p>
+          <ul class="room-feats"><li>Queen bed</li><li>Balcony</li><li>Air-con</li><li>Wi-Fi</li></ul>
+        </div>
+      </article>
+      <article class="room-card rv">
+        <img src="images/room-twin.png" alt="Standard twin room with two single beds at LAZ Hotel">
+        <div class="room-body">
+          <h3>Standard Twin Room</h3>
+          <div class="room-price">₱1,900 – ₱2,200 / night</div>
+          <p>Two single beds side by side, with room to spread out. Ideal for colleagues travelling together or friends on the road.</p>
+          <ul class="room-feats"><li>2 single beds</li><li>Balcony</li><li>Air-con</li><li>Wi-Fi</li></ul>
+        </div>
+      </article>
+      <article class="room-card rv">
+        <img src="images/room-family.png" alt="Family room with queen and single beds at LAZ Hotel">
+        <div class="room-body">
+          <h3>Family Room</h3>
+          <div class="room-price">₱2,400 – ₱2,800 / night</div>
+          <p>The largest of the three — a queen plus singles, and a small seating nook. Built for families and longer stays.</p>
+          <ul class="room-feats"><li>Sleeps 4</li><li>Seating nook</li><li>Air-con</li><li>Wi-Fi</li></ul>
+        </div>
+      </article>
+    </div>
+    <p class="rate-note rv">Check-in from 2:00 PM · Check-out by 11:00 AM. Rates are per room per night and may change seasonally — always confirm with the hotel before booking.</p>
+  </div>
+</section>
+
+<!-- AMENITIES -->
+<section class="amenities" id="amenities">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">Amenities</div>
+      <h2>Everything you need, nothing you don't.</h2>
+      <p class="lede">The essentials are covered properly — and the pool is the reason most guests stay an extra night.</p>
+    </div>
+    <div class="amen-grid">
+      <div class="amen rv">
+        <svg viewBox="0 0 24 24"><path d="M2 15c1.5 1.5 3 1.5 4.5 0s3-1.5 4.5 0 3 1.5 4.5 0 3-1.5 4.5 0"/><path d="M2 19c1.5 1.5 3 1.5 4.5 0s3-1.5 4.5 0 3 1.5 4.5 0 3-1.5 4.5 0"/><path d="M7 11V6a2 2 0 0 1 4 0"/><path d="M13 11V6a2 2 0 0 1 4 0"/></svg>
+        <h3>Outdoor Pool</h3>
+        <p>A tiered pool with a rock water feature, loungers and umbrellas on a stone deck.</p>
+      </div>
+      <div class="amen rv">
+        <svg viewBox="0 0 24 24"><path d="M6 3h12l-1 5H7L6 3z"/><path d="M7 8v11a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>
+        <h3>Pool Bar</h3>
+        <p>Drinks by the water, from late afternoon until the light goes.</p>
+      </div>
+      <div class="amen rv">
+        <svg viewBox="0 0 24 24"><path d="M4 3v8a3 3 0 0 0 6 0V3"/><path d="M7 11v10"/><path d="M17 3c-1.5 2-2 4-2 6s.5 3 2 3 2-1 2-3-.5-4-2-6z"/><path d="M17 12v9"/></svg>
+        <h3>All-Day Dining</h3>
+        <p>A restaurant serving through the day — breakfast before the boat, dinner after the pool.</p>
+      </div>
+      <div class="amen rv">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M8 4v6"/></svg>
+        <h3>Free Parking</h3>
+        <p>Secure on-site parking inside the perimeter wall, right off the Bypass Road.</p>
+      </div>
+      <div class="amen rv">
+        <svg viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0 1 14 0"/><path d="M8.5 16a5.5 5.5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/></svg>
+        <h3>Free Wi-Fi</h3>
+        <p>High-speed internet throughout the property, in rooms and common areas.</p>
+      </div>
+      <div class="amen rv">
+        <svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 8h14"/><path d="M7 8v6a5 5 0 0 0 10 0V8"/></svg>
+        <h3>Air-Conditioned</h3>
+        <p>Every room is air-conditioned — a real comfort in Bohol's afternoons.</p>
+      </div>
+      <div class="amen rv">
+        <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M15.5 14.2c2.6.3 4.5 2.5 4.5 5.3"/></svg>
+        <h3>Family Friendly</h3>
+        <p>Family rooms and a pool deck that children can actually enjoy.</p>
+      </div>
+      <div class="amen rv">
+        <svg viewBox="0 0 24 24"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/></svg>
+        <h3>Near Ubay Port</h3>
+        <p>Minutes from the port and the new passenger terminal — easy for early sailings.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">Gallery</div>
+      <h2>The property, as it is.</h2>
+      <p class="lede">Real photographs of LAZ Hotel — the courtyard, the pool deck, the entrance at dusk.</p>
+    </div>
+    <div class="gal-grid">
+      <div class="gal-item tall rv" data-cap="The Pool Deck"><img src="images/m2.jpg" alt="Pool deck with wicker loungers and umbrellas at LAZ Hotel"></div>
+      <div class="gal-item wide rv" data-cap="Entrance at Dusk"><img src="images/m4.jpg" alt="LAZ Hotel exterior at dusk with lit balconies"></div>
+      <div class="gal-item rv" data-cap="The Courtyard"><img src="images/g1.jpg" alt="LAZ Hotel courtyard with teal bridge and palms"></div>
+      <div class="gal-item rv" data-cap="Tiered Pool"><img src="images/m5.jpg" alt="Tiered swimming pool with rock water feature"></div>
+      <div class="gal-item rv" data-cap="The Sign"><img src="images/m6.jpg" alt="LAZ Hotel red script signage on the perimeter wall"></div>
+      <div class="gal-item wide rv" data-cap="Aerial View"><img src="images/ta2.jpg" alt="Aerial view of LAZ Hotel, pool and grounds"></div>
+      <div class="gal-item rv" data-cap="Poolside"><img src="images/m3.jpg" alt="Poolside loungers under a cantilever umbrella"></div>
+      <div class="gal-item rv" data-cap="Balconies"><img src="images/r1.jpg" alt="White balconies with glass railings at LAZ Hotel"></div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="location" id="visit">
+  <div class="wrap">
+    <div class="loc-grid">
+      <div class="rv">
+        <div class="eyebrow">Visit</div>
+        <h2>Find us on the Bypass Road.</h2>
+        <p class="lede" style="margin-top:1.2rem">In Purok 1B, Ubay — on the northeastern side of Bohol, a short drive from the port.</p>
+        <ul class="loc-list">
+          <li>
+            <svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            <div><strong>Address</strong><span>Purok 1B, Bypass Road, Ubay, 6315 Bohol, Philippines</span></div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 8h8v8H8z"/></svg>
+            <div><strong>Plus Code</strong><span>3F49+59 Ubay, Bohol</span></div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+            <div><strong>Phone</strong><a href="tel:+639317845235">+63 931 784 5235</a><br><a href="tel:+63385183106">(038) 518 3106</a></div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            <div><strong>Facebook</strong><a href="https://www.facebook.com/lazhotel" target="_blank" rel="noopener">facebook.com/lazhotel</a></div>
+          </li>
+        </ul>
+        <div class="hours">
+          <h3>Check-in &amp; Check-out</h3>
+          <div class="hours-row"><span>Check-in from</span><span>2:00 PM</span></div>
+          <div class="hours-row"><span>Check-out by</span><span>11:00 AM</span></div>
+          <div class="hours-row"><span>Front desk</span><span>24 hours</span></div>
+        </div>
+        <div style="display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.8rem">
+          <a href="https://www.google.com/maps/dir/?api=1&destination=10.0554997,124.4683833" target="_blank" rel="noopener" class="btn btn-dark">Get Directions</a>
+          <a href="https://www.facebook.com/lazhotel" target="_blank" rel="noopener" class="btn btn-outline">Book on Facebook</a>
+        </div>
+      </div>
+      <div class="map-frame rv">
+        <iframe src="https://www.google.com/maps?q=10.0554997,124.4683833&z=16&output=embed" loading="lazy" title="Map showing LAZ Hotel in Ubay, Bohol" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="wrap">
+    <h2>Your room in Ubay is one message away.</h2>
+    <p>Bookings and inquiries are handled directly through the hotel's Facebook page — the fastest way to confirm availability and current rates.</p>
+    <div class="cta-actions">
+      <a href="https://www.facebook.com/lazhotel" target="_blank" rel="noopener" class="btn btn-ghost">Book on Facebook</a>
+      <a href="tel:+639317845235" class="btn btn-ghost">Call +63 931 784 5235</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">LAZ Hotel<span>The 1st Boutique Hotel in Ubay</span></div>
+        <p>Purok 1B, Bypass Road, Ubay, 6315 Bohol, Philippines.<br>DOT-accredited Mabuhay Accommodation.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#about">The Hotel</a></li>
+          <li><a href="#rooms">Rooms &amp; Rates</a></li>
+          <li><a href="#amenities">Amenities</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#visit">Visit</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+639317845235">+63 931 784 5235</a></li>
+          <li><a href="tel:+63385183106">(038) 518 3106</a></li>
+          <li><a href="https://www.facebook.com/lazhotel" target="_blank" rel="noopener">facebook.com/lazhotel</a></li>
+          <li><a href="https://www.google.com/maps/dir/?api=1&destination=10.0554997,124.4683833" target="_blank" rel="noopener">Get directions</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="yr">2026</span> LAZ Hotel · Ubay, Bohol</span>
+      <span>Rates and availability subject to change — please confirm with the hotel.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="lb" id="lb"><img src="" alt="Enlarged photo"></div>
+
+<script>
+(function(){
+  'use strict';
+  var hdr = document.getElementById('hdr');
+  var burger = document.getElementById('burger');
+  var mob = document.getElementById('mob');
+
+  function onScroll(){
+    if (window.scrollY > 60) hdr.classList.add('solid');
+    else hdr.classList.remove('solid');
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  burger.addEventListener('click', function(){
+    var open = mob.classList.toggle('on');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+  mob.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      mob.classList.remove('on');
+      burger.setAttribute('aria-expanded','false');
+      document.body.style.overflow = '';
+    });
+  });
+
+  // reveal
+  var items = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:0.12, rootMargin:'0px 0px -40px 0px'});
+    items.forEach(function(el){ io.observe(el); });
+  } else {
+    items.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  // lightbox
+  var lb = document.getElementById('lb');
+  var lbImg = lb.querySelector('img');
+  document.querySelectorAll('.gal-item').forEach(function(item){
+    item.addEventListener('click', function(){
+      var img = item.querySelector('img');
+      lbImg.src = img.src;
+      lbImg.alt = img.alt;
+      lb.classList.add('on');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+  lb.addEventListener('click', function(){
+    lb.classList.remove('on');
+    document.body.style.overflow = '';
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && lb.classList.contains('on')){
+      lb.classList.remove('on');
+      document.body.style.overflow = '';
+    }
+  });
+
+  document.getElementById('yr').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
